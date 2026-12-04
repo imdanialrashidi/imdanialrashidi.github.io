@@ -2,6 +2,13 @@
 
 All notable changes to this repository's product delivery and agent workflow are recorded here. The project follows the spirit of Keep a Changelog; versioning begins at the first tagged release.
 
+## Downloadable resumes (2026-12-04)
+
+- Added the owner's one-page English and Persian resumes as static PDFs in `public/resume/`, published unchanged. Both files are linked from a new `/contact/#resume` section, the About page's Elsewhere list and the footer.
+- Added `src/data/resume.ts` as the single source for the two URLs. The download rows use visible language labels, `hreflang` and the native `download` attribute; no JavaScript, form, tracker or build step was added.
+- Recorded provenance and SHA-256 hashes in `src/assets/SOURCES.md` and updated `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/QUALITY.md`, `AGENTS.md` and `README.md`. The PDFs contain the owner's printed phone number, which this change makes intentionally public.
+- Verification (2026-12-04): `npm test` 18 passes; `npm run check` 0 errors, 0 warnings, 0 hints; `npm run build` 16 pages; `node scripts/check-built-site.mjs` PASS for 15 pages, 127 images, 5.49MB; `npm run format:check` clean; `bash scripts/verify.sh` all required checks pass. `/contact/` was rendered in headless Chrome at 320, 375 and 1440 in light theme and 1440 in dark theme, and `/about/` at 1440; the resume rows fit without overflow or clipping. The 768 viewport, hover and focus states, assistive technology and cross-browser rendering remain UNPROVEN.
+
 ## Kidotalks, client classification, hero portrait and Bing verification (2026-11-27)
 
 - Added the Bing Webmaster `msvalidate.01` verification meta tag to the shared layout and to the built-artifact check, so every indexable page carries it.

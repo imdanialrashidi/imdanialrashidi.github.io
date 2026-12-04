@@ -1,5 +1,6 @@
 ---
 import SocialIcon from '../components/SocialIcon.astro'
+import { resumes } from '../data/resume.ts'
 import { site, socials } from '../data/site.ts'
 import Layout from '../layouts/Layout.astro'
 import { HOME_TRAIL } from '../lib/seo.ts'
@@ -64,6 +65,45 @@ const secondary = socials.filter((social) => social.id !== 'email')
       <span>Direct email</span>
     </p>
   </header>
+
+  <section id="resume" class="container contact-resume" aria-labelledby="resume-title">
+    <div class="contact-resume__intro">
+      <h2 class="h2 contact-section-title" id="resume-title">Resume</h2>
+      <p class="note">
+        One page each. Download the English or Persian version as a PDF.
+      </p>
+    </div>
+    <ul class="resume-list">
+      {
+        resumes.map((resume) => (
+          <li>
+            <a class="resume-download" href={resume.href} download hreflang={resume.hreflang}>
+              <span class="resume-download__text">
+                <span class="resume-download__title">{resume.language} resume</span>
+                <span class="resume-download__meta">One page</span>
+              </span>
+              <span class="resume-download__action">
+                Download PDF
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 2.5v7.5"></path>
+                  <path d="M4.75 6.75 8 10l3.25-3.25"></path>
+                  <path d="M2.5 13.5h11"></path>
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
   <section class="container contact-help" aria-labelledby="help-title">
     <h2 class="h2 contact-section-title" id="help-title">What I can help with</h2>
@@ -188,6 +228,91 @@ const secondary = socials.filter((social) => social.id !== 'email')
 
   .contact-section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .contact-resume {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-resume__intro {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .resume-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+  }
+
+  .resume-list li {
+    border-top: 1px solid var(--line);
+  }
+
+  .resume-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .resume-download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    min-height: 4.25rem;
+    padding-block: 0.85rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .resume-download:hover {
+    color: var(--accent);
+  }
+
+  .resume-download__text {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .resume-download__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    line-height: 1.15;
+  }
+
+  .resume-download__meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .resume-download__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .resume-download__action svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .resume-download:hover .resume-download__action svg {
+    transform: translateY(0.15rem);
   }
 
   .contact-help {
@@ -325,6 +450,10 @@ const secondary = socials.filter((social) => social.id !== 'email')
     }
 
     .contact-links {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-resume {
       grid-template-columns: 1fr;
     }
   }

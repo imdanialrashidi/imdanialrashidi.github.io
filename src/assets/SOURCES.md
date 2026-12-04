@@ -38,6 +38,20 @@ the honest fallback for a future project without a public screen.
 Responsive derivatives and social cards are generated at build time by Astro
 (`astro:assets`) and `scripts/generate-og.mjs`.
 
+## Resume PDFs (`public/resume/`)
+
+Both files are the owner's own one-page resumes, supplied on 2026-12-04 and
+published unchanged. They are linked from `/contact/`, `/about/` and the footer.
+The English file's SHA-256 is
+`95e0b451de231ba85935a392e127a8d0f96e1e851421fee0c464e7a7dfc6c9ca`; the
+Persian file's is
+`525618844c3bfbf53d222053b1b4ec7ea08d1c0e93e65daefe7b9463706772f3`.
+
+| File | Language | Notes |
+| --- | --- | --- |
+| `danial-rashidi-resume-en.pdf` | English | One page, 286,554 bytes. Contains the owner's printed contact details. |
+| `danial-rashidi-resume-fa.pdf` | Persian | One page, 268,476 bytes. Contains the owner's printed contact details. |
+
 ## Fonts (`public/fonts/`)
 
 | File | Source | License |

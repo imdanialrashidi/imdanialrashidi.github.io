@@ -1,6 +1,6 @@
 # Product Contract: Danial Rashidi Personal Site
 
-Source of truth for what the shipped product must do. Updated 2026-11-27 with the Kidotalks case study and the Fast English client classification; the baseline rebuild dates to 2026-11-23. System and trust boundaries live in [ARCHITECTURE.md](ARCHITECTURE.md); the visual contract lives in [DESIGN.md](DESIGN.md); the evidence bar lives in [QUALITY.md](QUALITY.md); stage status lives in [PLAN.md](PLAN.md); the rebuild's durable handoff is [exec-plans/active/english-parity-rebuild.md](exec-plans/active/english-parity-rebuild.md).
+Source of truth for what the shipped product must do. Updated 2026-12-04 with the downloadable English and Persian resumes; the 2026-11-27 revision added the Kidotalks case study and the Fast English client classification; the baseline rebuild dates to 2026-11-23. System and trust boundaries live in [ARCHITECTURE.md](ARCHITECTURE.md); the visual contract lives in [DESIGN.md](DESIGN.md); the evidence bar lives in [QUALITY.md](QUALITY.md); stage status lives in [PLAN.md](PLAN.md); the rebuild's durable handoff is [exec-plans/active/english-parity-rebuild.md](exec-plans/active/english-parity-rebuild.md).
 
 ## Users and problem
 
@@ -15,6 +15,7 @@ Source of truth for what the shipped product must do. Updated 2026-11-27 with th
 - 15 indexable routes plus a 404: `/`, `/work/`, `/work/noveno/`, `/work/fast-english/`, `/work/study/`, `/work/gym-log/`, `/work/kidotalks/`, `/work/elsa-hamrah/`, `/work/isbatab/`, `/work/mobile-khorsandi/`, `/work/php-ielts-house/`, `/travels/`, `/about/`, `/now/`, `/contact/`. Every URL uses the trailing-slash form.
 - Content: nine English case studies, three own products (Noveno, Study Center, Gym Log) and six client builds (Fast English, Kidotalks, Elsa Hamrah, Isbatab, Mobile Khorsandi, PHP IELTS House); three travel notes (Dalakhani Valley, Dareh Marg, Yakh Morad Cave); rewritten About, Now and Contact pages.
 - Evidence: nine real screenshots from live or shipped work. A project with no public screen would render a typographic plate instead of an invented interface. Provenance is [src/assets/SOURCES.md](../src/assets/SOURCES.md). There are no invented metrics, screenshots or testimonials.
+- Downloads: two owner-supplied one-page resumes, served unchanged as PDFs at `/resume/danial-rashidi-resume-en.pdf` and `/resume/danial-rashidi-resume-fa.pdf`, linked from `/contact/`, `/about/` and the footer.
 - Design: editorial premium direction with a warm paper palette, Instrument Serif display type over Geist and Geist Mono, one vermilion accent, real screenshots as evidence, light and dark themes.
 - Delivery: static Astro 7.2.4 output on GitHub Pages at `https://imdanialrashidi.github.io`. No backend, database, form endpoint, analytics, cookies, auth, CMS or secrets. Contact is `mailto:` plus public profiles.
 
@@ -30,7 +31,7 @@ Source of truth for what the shipped product must do. Updated 2026-11-27 with th
 1. Land and orient: `/` shows the identity hero, capabilities and principles, selected work with real screenshots, travel notes, and a closing contact band. "See the work" and "Start a conversation" are one click away.
 2. Evaluate work: `/work/` lists nine projects, three own products and six client builds, each with a real preview, an honest status and a link. `/work/<slug>/` renders the Markdown case study, the stack, the honest limits and the next project.
 3. See the human side: `/travels/` shows three travel notes with real photographs. `/about/` covers background, working style and direction. `/now/` records the current focus and a "last updated" date.
-4. Contact: `/contact/` leads with the direct email, then public profiles, with explicit "No form, no tracker" copy. There is no POST surface.
+4. Contact: `/contact/` leads with the direct email, offers the English and Persian resume PDFs as direct downloads, then public profiles, with explicit "No form, no tracker" copy. There is no POST surface.
 5. Recover: `/404.html` is a noindex page with recovery links to Work, Travels, About and Contact, plus the email.
 
 ## Non-goals
@@ -45,7 +46,7 @@ Source of truth for what the shipped product must do. Updated 2026-11-27 with th
 
 ## Acceptance criteria
 
-Evidence for the shipped state is the recorded bundle of 2026-11-23; see [QUALITY.md](QUALITY.md) for commands and exact outputs. Statuses below use the same labels as the evaluator rubric.
+Evidence for the shipped state is the recorded bundles of 2026-11-23, 2026-11-27 and 2026-12-04; see [QUALITY.md](QUALITY.md) for commands and exact outputs. Statuses below use the same labels as the evaluator rubric.
 
 | ID | Criterion | Evidence | Status |
 | --- | --- | --- | --- |
@@ -61,10 +62,11 @@ Evidence for the shipped state is the recorded bundle of 2026-11-23; see [QUALIT
 | A10 | Static-only contract: no external JS, analytics, cookies, backend, CMS, auth or secrets | Built artifact, `package.json` dependency set, static-first assertions in `tests/projects.test.mjs` | PASS |
 | A11 | Activation and funnel behaviour | No instrumentation by decision | UNPROVEN (open decision) |
 | A12 | Cross-browser visual parity in Chromium, Firefox and Safari | Recorded lab evidence is Chromium headless only | UNPROVEN |
+| A13 | Both resume PDFs are served from `/resume/` and linked from the contact page, the about page and the footer | Built contact and about HTML carry both `/resume/*.pdf` links; `dist/resume/` holds both files; `node scripts/check-built-site.mjs` resolves every internal link | PASS |
 
 ## Security, privacy and compliance constraints
 
-- Data classification: public only. Name, public email, public social links, project copy, public screenshots, public portrait and photographs, and vendored fonts. No sensitive PII, no private logs, no customer data, no secrets in the repository; `.env.example` is a placeholder.
+- Data classification: public only. Name, public email, the phone number printed on the supplied resume PDFs and the resumes themselves, public social links, project copy, public screenshots, public portrait and photographs, and vendored fonts. No sensitive PII, no private logs, no customer data, no secrets in the repository; `.env.example` is a placeholder.
 - Boundaries: Author -> Git -> CI -> GitHub Pages -> visitor. The visitor is read-only static; the only browser storage is the `theme` key in `localStorage`; there is no cookie, session, form POST or server.
 - External links: outbound to GitHub, X, Instagram, Telegram, the Persian site, Noveno, and live client and product sites. No payment, subscription, callback or third-party script.
 - Retention and recovery: Git is the source of truth; `dist/` is ephemeral; generated cards and icons are committed; rollback is `git revert` plus a Pages redeploy.
@@ -72,7 +74,7 @@ Evidence for the shipped state is the recorded bundle of 2026-11-23; see [QUALIT
 ## Performance and UX budgets
 
 - Field targets: Core Web Vitals `good` at the 75th percentile (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1). No RUM or field data exists; the measured numbers are lab evidence only and must be labelled that way.
-- Static build budget: 16 pages; dist about 4.95MB including 15 social cards and 99 image variants; all HTML 459K; fonts 103K vendored; zero external JavaScript chunks; five inline script elements on content pages (theme FOUC guard, theme behavior, mobile dialog, JSON-LD, speculation rules); external hashed CSS; `sharp` used offline at build and asset-generation time only.
+- Static build budget: 16 pages; dist about 5.49MB including 15 social cards, 99 image variants and two resume PDFs; all HTML 463K; fonts 103K vendored; zero external JavaScript chunks; five inline script elements on content pages (theme FOUC guard, theme behavior, mobile dialog, JSON-LD, speculation rules); external hashed CSS; `sharp` used offline at build and asset-generation time only.
 - Enforced budgets in `scripts/check-built-site.mjs`: sitemap 15 URLs; total HTML under 700K; no image over 300K; dist under 8MB; no external JS; every page links the external stylesheet; canonical and sitemap agree.
 - UX targets: WCAG 2.2 AA; reflow at 320 CSS px; 200% text zoom; visible focus; light and dark themes; reduced motion respected; no horizontal overflow at 320, 375, 768 and 1280.
 - Brand character (x, not y): calm and precise, not noisy; technically literate, not buzzword AI; editorial restraint, not generic SaaS or gradient cyberpunk. The warm paper palette with one vermilion signal is the only chromatic move.

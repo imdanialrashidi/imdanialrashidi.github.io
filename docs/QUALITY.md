@@ -176,7 +176,7 @@ Confirmed from `package.json`, `astro.config.mjs`, `src/data/site.ts`, `src/cont
 - SEO and identity contract: one canonical, one unique title and description per indexable page, robots meta with `max-image-preview:large` and `max-snippet:-1`, Google and Bing verification tokens, one JSON-LD `@graph` per page (WebSite, Person with `image`/`sameAs`/`owns`/`knowsAbout`, page entity with a narrower type, BreadcrumbList where relevant, CreativeWork for projects, ItemList), a committed 1200x630 JPEG social card per page in `public/og`, `rel="me"` identity links, manifest and icons, `robots.txt` pointing at `sitemap-index.xml`, and a trailing-slash sitemap with 15 URLs. Enforced by `tests/seo-metadata.test.mjs` and `scripts/check-built-site.mjs`.
 - Persian parity decision: the Persian site `https://danialrashidi.ir` remains the Persian home and is linked with `lang="fa"` from the header, footer and page copy. There is no `hreflang` cluster because the content sets are not 1:1; revisit only when every page has a true twin. The Persian support page is not mirrored.
 - Accessibility target: WCAG 2.2 AA, semantic landmarks, one `h1` per page, skip link, visible focus, keyboard-operable header dialog (`role="dialog"`, `aria-modal`, `aria-expanded`, Escape and click-away), `aria-pressed` theme toggle, light and dark themes, reduced-motion reset. Lab evidence: Lighthouse accessibility 100 on the audited routes of 2026-11-23. Manual screen-reader and cross-browser passes remain `UNPROVEN`.
-- Performance budget (lab, before RUM): LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 as targets at the 75th percentile. Build budget: 16 pages, dist under 5MB including 15 social cards and 99 image variants, all HTML 459K, zero external JS chunks, 103K fonts. Artifact limits enforced: total HTML under 700K, no image over 300K, dist under 8MB.
+- Performance budget (lab, before RUM): LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 as targets at the 75th percentile. Build budget: 16 pages, dist about 5.5MB including 15 social cards, 99 image variants and two resume PDFs, all HTML 463K, zero external JS chunks, 103K fonts. Artifact limits enforced: total HTML under 700K, no image over 300K, dist under 8MB, and every internal link including the two resume PDFs must resolve.
 - Browser and device matrix: evergreen Chromium, Firefox and Safari; keyboard, touch and pointer; viewports 320, 375, 768 and 1280; no IE. Recorded lab evidence is Chromium headless, so cross-browser rendering is `UNPROVEN`.
 - Visual contract: `docs/DESIGN.md` owns tokens, typography, geometry, components, motion, content voice and screen acceptance. There is no second design system: no Tailwind, no CSS-in-JS, no UI framework, no glassmorphism or particle effects.
 - Canonical release gate: `bash scripts/ci-install.sh` (`npm ci`), then `bash scripts/verify.sh`. The gate runs conflict-marker and whitespace checks, the vendored workflow check (`scripts/verify-workflow.mjs`), script syntax, domain-skill frontmatter, `npm run format:check` (Biome), `npm test` (`node --test tests/projects.test.mjs tests/seo-metadata.test.mjs`), `npm run ci` (`npm run check` plus `npm run build`, 16 pages), and `node scripts/check-built-site.mjs`. `.github/workflows/quality.yml` runs the same gate on pull requests and `main`. `.github/workflows/deploy.yml` runs `npm run check`, `npm run build`, uploads `dist/` and deploys with `actions/deploy-pages`. Rollback is `git revert` plus redeploy; `dist/` is ephemeral.
@@ -219,3 +219,19 @@ Working tree for the Kidotalks addition, the Fast English client classification,
 | Rendered pages | local preview, Chrome headless | `/`, `/work/` and `/work/kidotalks/` rendered at 1440 and 375 and inspected; no missing images or visible clipping in the captured viewports |
 
 Lighthouse was not rerun for this content change. The 2026-11-23 lab numbers above are the baseline and are not claimed for the new Kidotalks route or the new hero image. Dark theme, Firefox, Safari, assistive technology and field data remain `UNPROVEN`.
+
+## Recorded verification evidence (2026-12-04)
+
+Working tree for the downloadable English and Persian resumes.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Type and content check | `npm run check` | 0 errors, 0 warnings, 0 hints (34 files) |
+| Tests | `npm test` | 18 tests pass, 0 fail |
+| Build | `npm run build` | 16 pages |
+| Built artifact | `node scripts/check-built-site.mjs` | PASS for 15 pages, 127 images, 5.49MB total |
+| Resume files | `ls -l dist/resume` | both PDFs copied unchanged at 286,554 and 268,476 bytes |
+| Canonical gate | `bash scripts/verify.sh` | all required checks pass; exit 0 |
+| Rendered pages | local preview, Chrome headless | `/contact/` at 320, 375 and 1440 in light theme and 1440 in dark theme, plus `/about/` at 1440. The resume rows fit without overflow or clipping. 768, hover, focus and assistive-technology states remain `UNPROVEN` |
+
+The two PDFs add 0.53MB to the dist artifact, which remains inside the 8MB budget. No Lighthouse run was made for this change; the 2026-11-23 lab numbers remain the baseline.

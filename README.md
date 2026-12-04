@@ -38,6 +38,7 @@ JSON-LD, internal links, image files and the asset budgets.
   builds. Fast English and Kidotalks are client work. Schema in `src/content.config.ts`.
 - `src/content/travels/*.md`: three travel notes with real photographs.
 - `src/data/site.ts`: site identity, social links, navigation and product links.
+- `src/data/resume.ts`: the two resume PDF links; the files live in `public/resume/`.
 - `src/assets/SOURCES.md`: provenance for every screenshot, photograph and font.
 - All nine projects have real captures. A future project without a public screen would render the
   typographic plate component instead of an invented interface.
@@ -50,6 +51,7 @@ JSON-LD, internal links, image files and the asset budgets.
     src/lib/         work, travels and SEO helpers
     src/styles/      tokens.css and global.css
     public/fonts/    vendored Instrument Serif, Geist and Geist Mono woff2
+    public/resume/   owner-supplied English and Persian resume PDFs
     public/og/       committed 1200x630 JPEG social cards
     scripts/         build, verification, generation and CI helpers
     tests/           node:test contract tests

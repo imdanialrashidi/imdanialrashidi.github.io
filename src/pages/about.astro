@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import portrait from '../assets/portrait/danial-portrait.webp'
 import CtaBand from '../components/CtaBand.astro'
+import { resumes } from '../data/resume.ts'
 import { site } from '../data/site.ts'
 import Layout from '../layouts/Layout.astro'
 import { HOME_TRAIL } from '../lib/seo.ts'
@@ -211,6 +212,16 @@ const working = [
         </p>
       </div>
       <ul class="elsewhere__list">
+        {
+          resumes.map((resume) => (
+            <li>
+              <a href={resume.href} download hreflang={resume.hreflang}>
+                <span class="elsewhere__label">Resume ({resume.language})</span>
+                <span class="elsewhere__value">PDF download</span>
+              </a>
+            </li>
+          ))
+        }
         <li>
           <a href={`mailto:${site.email}`}>
             <span class="elsewhere__label">Email</span>

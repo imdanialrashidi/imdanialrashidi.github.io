@@ -26,6 +26,7 @@ Read [docs/PRODUCT.md](docs/PRODUCT.md) for users, outcomes, and non-goals.
 - Code: `src/pages/`, `src/components/`, `src/layouts/`, `src/lib/` (`work.ts`, `travels.ts`, `seo.ts`), `src/data/site.ts`, `src/styles/`.
 - Routes: 15 indexable URLs plus 404; every URL uses the trailing-slash form. Case studies render through `src/pages/work/[slug].astro`.
 - Content: `src/content/projects/*.md` (nine case studies) and `src/content/travels/*.md` (three notes), validated by zod in `src/content.config.ts`.
+- Downloads: two owner-supplied one-page resume PDFs in `public/resume/`, linked from `/contact/`, `/about/` and the footer; the hrefs come from `src/data/resume.ts`.
 - Assets: nine real screenshots in `src/assets/work/`, travel photographs and portraits in `src/assets/`, provenance in `src/assets/SOURCES.md`. A project without a real capture would fall back to the typographic plate component.
 - Tests: `tests/*.test.mjs` using `node:test` (18 tests across content and SEO metadata).
 - Generated; do not edit by hand: `dist/`, `.astro/`, `public/og/**/*.jpg` (`scripts/generate-og.mjs`, needs local Chrome), `public/icons/*.png` and `public/apple-touch-icon.png` (`scripts/generate-icons.mjs`), `package-lock.json` (owned by npm).

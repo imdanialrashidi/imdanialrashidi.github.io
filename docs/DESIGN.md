@@ -1,6 +1,6 @@
 # Design Contract: Danial Rashidi personal site
 
-Current for the 2026-11-23 rebuild. This document owns the visual and interaction contract for the English site at <https://imdanialrashidi.github.io>. System and operations live in [ARCHITECTURE.md](ARCHITECTURE.md); outcomes and non-goals in [PRODUCT.md](PRODUCT.md); release evidence rules in [QUALITY.md](QUALITY.md). Tokens and component CSS in the repository are the implementation of this contract, not a second source of truth.
+Current for the 2026-12-04 working tree. The editorial rebuild baseline dates to 2026-11-23. This document owns the visual and interaction contract for the English site at <https://imdanialrashidi.github.io>. System and operations live in [ARCHITECTURE.md](ARCHITECTURE.md); outcomes and non-goals in [PRODUCT.md](PRODUCT.md); release evidence rules in [QUALITY.md](QUALITY.md). Tokens and component CSS in the repository are the implementation of this contract, not a second source of truth.
 
 ## Experience brief
 
@@ -153,7 +153,7 @@ The `--space-1` to `--space-8` scale and `--radius-md` / `--radius-lg` are defin
 | `/travels/` | Page hero, three 4:5 photograph cards, Instagram CTA band. |
 | `/about/` | Hero with portrait at about 1.45:1, year timeline, methods in a two-column split, now and beyond-software columns, elsewhere list. |
 | `/now/` | Dated hero, numbered current-work list, learning and open-to columns, based-in note. |
-| `/contact/` | Email-led hero, three help capabilities, channel list, pre-write notes. No form. |
+| `/contact/` | Email-led hero, resume downloads for the English and Persian PDFs, three help capabilities, channel list, pre-write notes. No form. |
 | `/404` | Narrow editorial column with recovery links. Noindex. |
 
 ### Responsive recomposition
@@ -185,6 +185,7 @@ Recomposition principles: reorder instead of shrink; keep one reading column; ne
 | CTA band | Heading, lede, primary email, outline contact, socials | Default, hover, focus | One closing next step, never repeated mid-page. |
 | Footer | Sunken band with email, three link columns, bottom line | Hover, focus | Repeats every route and the Persian sibling site. |
 | Buttons and links | Primary ink fill, outline, inline `.link` and `.link--quiet` | Hover, active, focus-visible | Primary hover turns accent. Arrow moves 0.15rem on hover. |
+| Resume list | Two download rows, one per resume language | Default, hover, focus-visible | Serif row title, mono "One page" meta, accent "Download PDF" action with a download glyph. Links point at static PDFs with the native `download` attribute and `hreflang`. |
 | Status label | Live, building, in development, shipped | Dot plus uppercase mono label | Dot mapping: live green, building amber, in development faint, shipped neutral faint. Text always carries the meaning. |
 | Prose | Case study body | Headings, lists, blockquote, code, rule, links | Serif h2 and h3, accent list markers, blockquote rule in accent, measure 40rem. |
 
@@ -235,7 +236,7 @@ Target: WCAG 2.2 AA.
 - Motion: `prefers-reduced-motion: reduce` removes transitions, animations and smooth scrolling.
 - Reflow and zoom: usable at 320 CSS px without horizontal scrolling and at 200% text zoom without loss of content or function.
 - Touch and pointer: primary controls are 44px or taller (buttons 48px, icon buttons 44px, navigation and list links 36px to 52px); inline prose links follow text flow and are exempt from that target.
-- Language: document language `en`; Persian links carry `lang="fa"`, and the links that present the Persian home also carry `hreflang="fa"`.
+- Language: document language `en`; Persian links carry `lang="fa"`, and the links that present the Persian home also carry `hreflang="fa"`. Resume download links carry `hreflang` for the document language and name the format in the visible action label.
 - No content depends on color alone: status is dot plus label, current route is underline plus `aria-current`, links carry underlines, focus is a visible ring.
 
 Lab evidence observed on 2026-11-23, not field data: Lighthouse accessibility 100 on home desktop and mobile, and accessibility 100 plus SEO 100 with zero failing audits on `/work/`, `/work/noveno/`, `/about/` and `/contact/`. These are lab runs and do not prove real-device or assistive-technology behavior.
@@ -245,13 +246,13 @@ Lab evidence observed on 2026-11-23, not field data: Lighthouse accessibility 10
 | Surface | Budget | Current | Enforced by |
 | --- | --- | --- | --- |
 | Largest HTML page | Under 50K | 46K (home) | Manual review; total HTML has a hard check |
-| All HTML | Under 700K | 459K across 16 files | `scripts/check-built-site.mjs` |
+| All HTML | Under 700K | 463K across 16 files | `scripts/check-built-site.mjs` |
 | CSS | External, hashed, no inline global sheet; about 47K total | 6 hashed files; indexable pages load the 19K shared sheet plus a 4K to 9K page sheet, and the 404 loads only the shared sheet | Artifact check for external stylesheets; source test for `inlineStylesheets: "auto"` |
 | JavaScript | 0 external chunks | 0 chunks | Artifact check |
 | Inline behaviour | Under 3K raw | About 2.6K: theme guard, theme toggle, menu dialog | Documented; payloads also include JSON-LD and speculation rules |
 | Fonts | 4 woff2, under 110K, 2 preloads | 103K; serif regular 21K and Geist 28K preloaded | Source test for vendored fonts and licence files |
 | Images | Responsive WebP, no file over 300K | 99 responsive variants; largest under 300K | Artifact check |
-| Dist artifact | Under 8MB | 4.95MB (15 pages verified, 127 images) | Artifact check |
+| Dist artifact | Under 8MB | 5.49MB including the two resume PDFs (15 pages verified, 127 images) | Artifact check |
 | Web Vitals targets | LCP 2.5s or less, CLS 0.1 or less, INP 200ms or less | Lab: desktop LCP 0.4s, CLS 0.001, TBT 0ms; mobile LCP 2.0s, CLS 0.001, TBT 0ms. INP has no lab measurement here. | Lighthouse lab, manual |
 | SEO baseline | Sitemap and canonical agreement, unique titles and descriptions, one h1, JSON-LD parses | 15 sitemap URLs, all checks pass | Artifact check |
 
@@ -261,7 +262,7 @@ Supported baseline: evergreen Chromium, Firefox and Safari; keyboard, touch and 
 
 ## Screen acceptance
 
-| Screen | Required states | Viewports | Evidence status on 2026-11-23 |
+| Screen | Required states | Viewports | Evidence status |
 | --- | --- | --- | --- |
 | `/` | Light and dark, current route, hover and focus, dialog closed and open | 320, 375, 768, 1280 | Lighthouse desktop 100/100/100/100 and mobile 99/100/100/100 observed. Dark theme and open dialog are implemented and inspected in source but have no committed render, so their visual state is UNPROVEN. |
 | `/work/` | Nine rows in two groups, real thumbnails, hover and focus | 320, 375, 768, 1280 | Lighthouse accessibility 100 and SEO 100, zero failing audits. Rendered list and hover states are UNPROVEN beyond the audit render. |
@@ -270,7 +271,7 @@ Supported baseline: evergreen Chromium, Firefox and Safari; keyboard, touch and 
 | `/travels/` | Three photographs, caption metadata, reduced-motion variant | 320, 375, 768, 1280 | Built-artifact checks only; no browser audit recorded for this route, so rendered state is UNPROVEN. |
 | `/about/` | Portrait hero, timeline, methods, elsewhere | 320, 375, 768, 1280 | Lighthouse accessibility 100 and SEO 100, zero failing audits. |
 | `/now/` | Dated hero, numbered list, two columns | 320, 375, 768, 1280 | Built-artifact checks only; no browser audit recorded, rendered state UNPROVEN. |
-| `/contact/` | Email hero, channel list, no form | 320, 375, 768, 1280 | Lighthouse accessibility 100 and SEO 100, zero failing audits. |
+| `/contact/` | Email hero, resume downloads, channel list, no form | 320, 375, 768, 1280 | Lighthouse accessibility 100 and SEO 100, zero failing audits (2026-11-23). The resume rows were rendered in headless Chrome on 2026-12-04 at 320, 375 and 1440 in light theme and 1440 in dark theme, with no overflow or clipping. The 768 viewport, hover and focus states are UNPROVEN. |
 | `/404` | Editorial not-found, recovery links, noindex | 320, 375, 768, 1280 | Built-artifact check confirms noindex and exclusion from the sitemap; rendered state is UNPROVEN. |
 
 This table deliberately separates what was observed from what is assumed. A route can be accepted for content and contract while its visual state remains UNPROVEN; record a real render before claiming otherwise.
@@ -292,6 +293,7 @@ This table deliberately separates what was observed from what is assumed. A rout
 
 | Date | Decision | Evidence and rationale | Revisit when |
 | --- | --- | --- | --- |
+| 2026-12-04 | Resume downloads live on `/contact/` as a two-row list (English and Persian), with direct PDF links repeated on `/about/` and a footer link to the section. | Owner supplied both one-page PDFs. The contact page is where a recruiter decides, the about page is where the bio is read, and the footer makes the section reachable from every route without adding a nav item. Rows use the existing editorial list language rather than a new button style. | Resumes move behind a dedicated route, need versioning, or the owner changes the files. |
 | 2026-11-27 | Home hero uses the studio portrait; the former night photograph moves to the about band. Kidotalks joins the work index as client work, and Fast English moves from the product group to client work. | Owner-supplied portrait and client classification; swapping the two portraits avoids repeating the same image twice on the home page. | The owner asks for the night photograph back in the hero. |
 | 2026-11-23 | Editorial premium direction: warm paper and ink with one vermilion accent, replacing any SaaS or dark-portfolio default. | `src/styles/tokens.css`; a credibility site for a builder reads better as a printed portfolio than as a product landing page. | The site becomes product marketing rather than personal credibility. |
 | 2026-11-23 | Instrument Serif for display, Geist for body and UI, Geist Mono for metadata; self-hosted under OFL. | `global.css` font faces and preloads; 103K total, two preloads, no CDN; serif voice without losing technical scanability. | Language coverage, font size or licence constraints change. |
